@@ -1,0 +1,14 @@
+body.plugin-panel {
+    padding: 0;
+}
+
+.panel-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 10dp;
+    padding: 12dp;
+}
+
+#im-root {
+    width: 100%;
+}

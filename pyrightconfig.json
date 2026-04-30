@@ -1,0 +1,15 @@
+{
+  "include": [
+    "."
+  ],
+  "exclude": [
+    ".venv",
+    "**/__pycache__"
+  ],
+  "extraPaths": [
+    "P:/Leisure/LichtFeld-Studio/src/python",
+    "P:/Leisure/LichtFeld-Studio/src/python/stubs"
+  ],
+  "pythonVersion": "3.10",
+  "typeCheckingMode": "basic"
+}
