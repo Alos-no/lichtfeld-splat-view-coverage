@@ -267,7 +267,7 @@ No production scoring, projection, scene extraction, color, job, selection, or p
 - [x] Add root LFS plugin scaffold with `pyproject.toml`, `__init__.py`, `panels/`, `core/`, and `tests/`.
 - [x] Add discovery junction from `C:\Users\Alexis\.lichtfeld\plugins\coverage_confidence` to the P-drive workspace.
 - [x] Add `AGENTS.md`, README, Pyright config, and initial scoring-mode smoke test.
-- [ ] Commit the scaffold before feature work:
+- [x] Commit the scaffold before feature work:
   ```powershell
   git add .
   git commit -m "Scaffold Splat View Coverage plugin"
@@ -276,17 +276,23 @@ No production scoring, projection, scene extraction, color, job, selection, or p
 
 ### Step 1: Lock Down Pure Scoring Types
 
-- [ ] TDD Red: add failing settings/result tests before editing `core/scoring.py`.
-- [ ] Create immutable settings/result types in `core/scoring.py`:
+- [x] TDD Red: add failing settings/result tests before editing `core/scoring.py`.
+- [x] Create immutable settings/result types in `core/scoring.py`:
   - `CoverageSettings`
   - `CameraBatch`
   - `CoverageScores`
-- [ ] Add tests in `tests/test_scoring.py` for default settings:
+- [x] Add tests in `tests/test_scoring.py` for default settings:
   - `target_views == 8`
   - count weight `0.6`
   - diversity weight `0.4`
   - supported modes are `view_count`, `view_direction_diversity`, `combined_score`
-- [ ] Keep this module free of `lichtfeld` imports so it can run in normal `pytest`.
+- [x] Keep this module free of `lichtfeld` imports so it can run in normal `pytest`.
+
+TDD record:
+
+- Red: `python -m pytest -q tests\test_scoring.py tests\test_scoring_modes.py` failed with `ImportError: cannot import name 'CameraBatch' from 'core.scoring'`.
+- Green: `python -m pytest -q tests\test_scoring.py tests\test_scoring_modes.py` passed with `6 passed`.
+- Refactor: none.
 
 Done gate: `python -m pytest -q tests\test_scoring.py tests\test_scoring_modes.py`.
 
